@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Twin Is Waiting</title>
+<meta name="description" content="Find the shelter animal that looks like your pet, and feed it for a day.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><span class="brand">Twin Is Waiting</span><span class="demo">Demo, no real payments</span></header>
+<main>
+  <section class="intro">
+    <h1>Your pet has a twin without a home.</h1>
+    <p>Show us your cat or dog. We find the rescue animal that looks most like it, and you can feed that twin for a day.</p>
+  </section>
+  <section class="pair" aria-label="Your pet and its twin">
+    <figure id="mine" class="frame">
+      <label id="drop" class="empty" for="file">
+        <strong>Add your pet's photo</strong>
+        <span>It stays on this device.</span>
+      </label>
+      <input id="file" type="file" accept="image/*">
+      <img id="mine-photo" alt="Your pet" hidden>
+      <figcaption id="mine-caption">Your pet</figcaption>
+    </figure>
+    <div class="link" id="link" aria-hidden="true"></div>
+    <figure id="twin" class="frame">
+      <div id="twin-empty" class="empty"><span id="status" role="status">The twin appears here.</span><progress id="progress" max="1" value="0" hidden></progress></div>
+      <img id="twin-photo" alt="" hidden>
+      <figcaption id="twin-caption">The twin</figcaption>
+    </figure>
+  </section>
+  <p class="samples" id="samples"><span>No photo at hand?</span></p>
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <section id="result" class="result" hidden>
+    <div class="story">
+      <h2 id="twin-title"></h2>
+      <p id="twin-facts"></p>
+      <p id="twin-wait"></p>
+      <div class="meter"><div id="meter-fill"></div></div>
+      <p id="meter-text"></p>
+      <button type="button" class="quiet" id="next">Show another look-alike</button>
+    </div>
+    <form id="gift" class="gift">
+      <h2>Help <span id="gift-name"></span></h2>
+      <div id="options" class="options" role="radiogroup" aria-label="Gift"></div>
+      <label class="row"><input type="checkbox" id="tip"> <span id="tip-text"></span></label>
+      <button type="submit" id="pay"></button>
+      <p class="small">Simulated checkout. In a real installation the money goes to the rescuer's verified account after PetFinder.my confirms the bill.</p>
+      <p id="thanks" class="thanks" role="status" hidden></p>
+    </form>
+  </section>
+  <section id="share" class="share" hidden>
+    <canvas id="card" width="1200" height="630" aria-label="Card with your pet and its twin"></canvas>
+    <div><h2>Let friends help too</h2><p>Send them the card, so the twin gets seen by people who already love your pet.</p><button type="button" id="save">Save the card</button></div>
+  </section>
+</main>
+<footer>
+  <p>Animal photos and listing facts: PetFinder.my Adoption Prediction dataset (Kaggle), shown as historical demo data. These animals are not currently waiting. Prices and totals are examples.</p>
+</footer>
+</body>
+</html>

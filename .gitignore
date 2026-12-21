@@ -1,0 +1,7 @@
+starter/
+node_modules/
+dist/
+__pycache__/
+.venv/
+public/
+video/
